@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="AddData()">ADD ELEMENT</button>
+    
+    <script>
+     let AddData =()=>{
+          // create the element
+        let headEle = document.createElement('h1')
+
+        // add the content
+        headEle.textContent="hello world"
+        
+        // check the content
+        console.log(headEle)
+
+        // Adding the content from JS to HTML with help of append()
+        document.body.append(headEle)
+      }
+
+
+    </script>
+</body>
+</html>

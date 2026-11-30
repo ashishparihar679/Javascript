@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            text-align: center; 
+            background-color: lightblue;
+            padding: 30px;
+        }
+         .head1 {
+            background-color: white;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+         button {
+            background-color: blue;
+            color: white;
+            border: none;
+              padding: 10px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="head1">
+
+        <h1>Weather App</h1>
+
+        <input type="text" id="city" placeholder="Enter city name">
+        <button onclick="show()">Search</button>
+
+        <div id="api_result"></div>
+
+    </div>
+
+    <script>
+
+     
+        async function show() {
+
+            let city = document.getElementById("city").value;
+
+            if (city == "") {
+                alert("Please enter city name first than click on search ");
+                return;
+            }
+
+            
+            let response = await fetch("https://goweather.xyz/v2/weather/Berlin" + city);
+
+           
+            let data = await response.json();
+
+            
+            document.getElementById("api_result").innerHTML = `
+                <h2>Weather of ${city}</h2>
+                <h3>Temperature: ${data.temperature}</h3>
+                <h3>Wind: ${data.wind}</h3>
+                <h3>Forecast: ${data.description}</h3>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>

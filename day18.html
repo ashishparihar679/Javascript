@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>day18</h1>
+    <script>
+//         function Show1() {
+//     new Promise((resolve, reject) => {
+
+//         setTimeout(() => {
+//             reject("Something went wrong");
+//         }, 2000);
+
+//     })
+//     .catch(err => console.log(err));
+// }
+//  Show1() 
+
+function show(){
+    new Promise((resolve,reject)=>{
+
+        setTimeout(()=>{
+        reject("somthing went wroung");
+        },2000);
+    })
+    .catch(err => console.log("errrr"));
+}
+show()
+
+
+
+    </script>
+</body>
+</html>

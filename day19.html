@@ -1,0 +1,153 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript CRUD Operations</title>
+</head>
+<body>
+
+    <h2>Student CRUD Operations</h2>
+
+    <!-- Input fields -->
+    <input type="number" id="id" placeholder="Enter ID">
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="age" placeholder="Enter Age">
+
+    <br><br>
+
+    <!-- CRUD buttons -->
+    <button onclick="createStudent()">Create</button>
+    <button onclick="readStudents()">Read</button>
+    <button onclick="updateStudent()">Update</button>
+    <button onclick="deleteStudent()">Delete</button>
+
+    <h3>Student Records</h3>
+
+    <div id="output"></div>
+
+    <script>
+
+        // JSON data
+        let students = [
+            { id: 1, name: "Ashish", age: 22 },
+            { id: 2, name: "Rahul", age: 23 }
+        ];
+
+        // CREATE - Add new student
+        function createStudent() {
+
+            let id = Number(document.getElementById("id").value);
+            let name = document.getElementById("name").value;
+            let age = Number(document.getElementById("age").value);
+
+            // Check empty fields
+            if (!id || !name || !age) {
+                alert("Please enter all details");
+                return;
+            }
+
+            // Check duplicate ID
+            if (students.some(s => s.id === id)) {
+                alert("ID already exists");
+                return;
+            }
+
+            // Create new object
+            let student = {
+                id: id,
+                name: name,
+                age: age
+            };
+
+            // Add object to array
+            students.push(student);
+
+            alert("Student Added Successfully");
+
+            clearFields();
+            readStudents();
+        }
+
+        // READ - Display all students
+        function readStudents() {
+
+            let output = document.getElementById("output");
+
+            output.innerHTML = "";
+
+            students.forEach(student => {
+
+                output.innerHTML += `
+                    <p>
+                        ID: ${student.id},
+                        Name: ${student.name},
+                        Age: ${student.age}
+                    </p>
+                `;
+
+            });
+        }
+
+        // UPDATE - Update student details
+        function updateStudent() {
+
+            let id = Number(document.getElementById("id").value);
+            let name = document.getElementById("name").value;
+            let age = Number(document.getElementById("age").value);
+
+            let student = students.find(s => s.id === id);
+
+            if (!student) {
+                alert("Student Not Found");
+                return;
+            }
+
+            // Update existing data
+            student.name = name;
+            student.age = age;
+
+            alert("Student Updated Successfully");
+
+            clearFields();
+            readStudents();
+        }
+
+        // DELETE - Remove student
+        function deleteStudent() {
+
+            let id = Number(document.getElementById("id").value);
+
+            let oldLength = students.length;
+
+            students = students.filter(s => s.id !== id);
+
+            if (students.length === oldLength) {
+                alert("Student Not Found");
+                return;
+            }
+
+            alert("Student Deleted Successfully");
+
+            clearFields();
+            readStudents();
+        }
+
+        // Clear input fields
+        function clearFields() {
+
+            document.getElementById("id").value = "";
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+
+        }
+
+        // Display initial records
+        readStudents();
+
+    </script>
+
+</body>
+</html>
+```
